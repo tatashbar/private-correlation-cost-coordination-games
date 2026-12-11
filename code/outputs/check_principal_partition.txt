@@ -1,0 +1,29 @@
+$ python3 -I check_principal_partition.py
+Nonsymmetric balanced directed-cut fixture
+  phi range [0, 9/4], full value=0
+  minimum nonempty subset slack=3/128
+  principal blocks/levels: [((0, 1, 2), Fraction(1, 128))]
+  expected ordered phi marginal = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  block (0, 1, 2): intrinsic cut capacities {(0, 1): Fraction(1, 64), (0, 2): Fraction(1, 64), (1, 2): Fraction(1, 4)}
+    node (0, 1, 2), cut (0,), directions 1/64/2, reverse probability 1/129
+    node (1, 2), cut (1,), directions 1/4/1/2, reverse probability 1/3
+  uniform base size=32, B atoms=128
+  largest G marginal credit spent=94/129; 102 strict B-type checks
+Signed unbalanced potential with a near-tight principal level
+  phi range [-3/8, 7679/4096], full value=-513/2048
+  minimum nonempty subset slack=1/2048
+  principal blocks/levels: [((0, 1), Fraction(1, 4096)), ((2, 3), Fraction(1, 4))]
+  expected ordered phi marginal = [Fraction(255, 4096), Fraction(255, 4096), Fraction(-3, 16), Fraction(-3, 16)]
+  block (2, 3): intrinsic cut capacities {(2, 3): Fraction(1, 32)}
+    node (2, 3), cut (2,), directions 1/32/3/4, reverse probability 1/25
+  block (0, 1): intrinsic cut capacities {(0, 1): Fraction(1, 8)}
+    node (0, 1), cut (0,), directions 1/8/5/4, reverse probability 1/11
+  uniform base size=512, B atoms=2048
+  largest G marginal credit spent=1441025/1441792; 2052 strict B-type checks
+Tightened-budget mutation: strict full-adoption criterion correctly rejects.
+Partial-target branch: exact success=1/2, original full cut slack=-127/2048, revealed-B adopters=(2, 3).
+All exact finite principal-partition checks passed.
+
+real	0m0.870s
+user	0m0.046s
+sys	0m0.093s

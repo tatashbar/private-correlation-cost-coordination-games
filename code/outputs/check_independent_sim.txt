@@ -1,0 +1,7 @@
+$ python3 -I check_independent.py sim
+sim: experiments built and solved 257 skipped (base > 512) 0 time 8.8s
+FAILURES: 0
+
+real	0m9.245s
+user	0m0.077s
+sys	0m0.093s

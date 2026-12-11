@@ -1,0 +1,26 @@
+$ python3 -I check_network_construction.py
+heterogeneous graph: n=4; p=1/17; K=16; H=1024; L=(1, 2, 8); B support=131072
+  exact checks: 96 order prefixes, 10 signed-edge TV bounds
+  spent G credit <= 35/192; strict activation PASS
+  exp(TC_B) / exp(forest expression) support bounds: [32768, 170457133/4096]
+  altered chart lacking G funding: correctly rejected
+weak-edge scale 4: n=3; p=1/5; K=4; H=128; L=(1, 4); B support=2048
+  exact checks: 18 order prefixes, 6 signed-edge TV bounds
+  spent G credit <= 5/64; strict activation PASS
+  exp(TC_B) / exp(forest expression) support bounds: [256, 6003/16]
+  independent joint-profile enumeration reproduces every B debit
+weak-edge scale 8: n=3; p=1/9; K=8; H=256; L=(1, 8); B support=8192
+  exact checks: 18 order prefixes, 6 signed-edge TV bounds
+  spent G credit <= 5/64; strict activation PASS
+  exp(TC_B) / exp(forest expression) support bounds: [256, 22211/64]
+  independent joint-profile enumeration reproduces every B debit
+weak-edge scale 16: n=3; p=1/17; K=16; H=512; L=(1, 16); B support=32768
+  exact checks: 18 order prefixes, 6 signed-edge TV bounds
+  spent G credit <= 5/64; strict activation PASS
+  exp(TC_B) / exp(forest expression) support bounds: [256, 85347/256]
+  independent joint-profile enumeration reproduces every B debit
+All exact finite-construction checks passed.
+
+real	0m1.014s
+user	0m0.062s
+sys	0m0.125s

@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+% private_correlation.tex -- "The Cost of Private Correlation in Coordination Games".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Cost of Private Correlation in Coordination Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\lp}{\log_2^+}
+
+\title{The Cost of Private Correlation in Coordination Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent How much dependence among private messages is needed to overcome coordination failure when favorable payoff news is rare? For binary-action games with a submodular bad-state cost potential and constant positive good-state gains, we give an exact feasibility test and sharp dependence cost for any target probability of full adoption. A principal partition groups players by available incentive slack. The cost is the sum over groups of logarithmic separating-cut prices along a maximum spanning forest of each group, up to an additive term bounded in terms of the number of players, the range of good-state gains and a bound on the payoffs. The formula is uniform as strict feasibility margins vanish, and is unchanged by free public disclosure when dependence is measured conditional on it. For a target success probability, the cost is that probability times the same formula at the prior odds divided by the target. For globally balanced nonnegative potentials the formula simplifies to a single forest and also permits interactive good-state gains.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; smallest equilibrium; binary-action supermodular games; total correlation; principal partition; maximum spanning forest.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}
+An information designer can often induce adoption despite the risk of coordination failure. But knowing what a designer can implement says little about the structure of the private messages that make implementation possible. This paper measures one such requirement: how far the distribution of messages must be from independence conditional on the payoff state.
+
+The answer is a spanning-forest formula. When news is rare and the bad-state potential is balanced, as in Section~\ref{sec:game}, two players joined by a strong link must receive highly dependent messages even conditional on the underlying state. These pairwise requirements are not additive over all links, because common information can serve several players at once. The correct accounting is the maximum spanning forest of a graph of cut costs. For fixed balanced interactions, a connected component with \(m\) players contributes \((m-1)\log_2(1/p)+O(1)\) bits as the favorable-state prior \(p\) shrinks. When link strengths also shrink, the formula identifies which links stop contributing. In unbalanced games the slack of Section~\ref{sec:general} can keep the cost bounded as \(p\) shrinks.
+
+The central observation is an incentive accounting identity. Serialize the types' strict best responses from all-low play. In the unfavorable state, the total incentive debit to a prefix is the cost potential evaluated at the set of players whose realized types have already activated. The favorable state can finance only a small debit. Consequently any expensive cut is rarely split by an activation prefix; players on opposite sides of such potential cuts must have nearly the same activation-rank quantiles. A standard tree information inequality then aggregates the necessary pairwise dependence. For the matching experiment, we draw a common integer offset and independent translations along a tree. Reversing internal tree increments reverses the sign of a localized payoff gain. Smoothing over the common offset balances the resulting incentive costs at each player's labels.
+
+The general theorem goes beyond balance and symmetry. A planner can face groups with very different funding margins, including games in which the costs of opposite directions across the same cut differ greatly. Section \ref{sec:general} identifies the groups using only the payoff potential and available good-state credit. The formula then uses a different odds-plus-slack scale in each group. With constant positive good-state gains the result covers any target chance of full adoption; the balanced analysis also allows interactive good-state gains.
+
+\paragraph{Related work.}
+Rubinstein's electronic-mail game \cite{Rubinstein} and Morris's contagion model \cite{Morris} show how beliefs and strategic interaction transmit an incentive to act. Morris, Oyama and Takahashi \cite{MOT} characterize implementation in the smallest equilibrium by sequential obedience. Exact implementation follows from strict sequential obedience together with a grain of dominance (their Theorem~A.1), and in potential games sequential obedience is a comparison of expected potentials (their Proposition~A.2). With our payoffs that comparison is exactly the subset test of Theorem~\ref{thm:general}, so feasibility is theirs; the dependence cost is what is new here. Their implementing type space adds each player's rank in a drawn order to a common geometric counter, and their supplement gives a finite uniform version and shows that a bounded number of types cannot implement when the dominance state is rare. Our constructions refine this device with tree offsets. The ordering of strict best responses is our starting point, but we ask how much dependence a designer must use. Mathevet, Perego and Taneva \cite{MPT} distinguish public and conditionally independent private information and analyze adversarial equilibrium selection. Li, Song and Zhao \cite{LSZ} characterize optimal private information in a regime-change game with a continuum of agents; their optimal policy, local obfuscation, is the limit of optimal policies with finitely many signals. Our result concerns a fixed binary payoff partition. Halac, Lipnowski and Rappoport \cite{HLR} use privately correlated ranks to implement team effort; the ranks here provide an instrument for identifying a Shannon cost. Bayes correlated equilibrium \cite{BM} describes outcomes attainable in some equilibrium; we work instead in the least equilibrium. Gossner, Laraki and Tomala \cite{GLT} measure the entropy needed to produce correlated play, without incentives to coordinate.
+
+The tree entropy inequality is standard \cite{ChowLiu}, as is the principal partition of a submodular function \cite{Fujishige,Fujishige2009}. Our use of these tools links strict adoption incentives to the dependence price. Coordination capacity \cite{CPC} instead studies how to synthesize an externally specified law using communication and common randomness. In our problem the message law is a choice, constrained by least-equilibrium incentives. A one-receiver communication-capacity constraint \cite{LT} prices information about the state rather than dependence among players' messages. Network common learning \cite{RTZ} considers exogenous local information and the existence of efficient play, rather than the dependence cost of designing information to eliminate coordination failure.
+
+\section{Game and resource}\label{sec:game}
+There are \(n\ge2\) players, actions \(a_i\in\{0,1\}\), and states \(G,B\) with probabilities \(p,q=1-p\), both positive. The designer observes the state and chooses a finite private message law \(T=(T_1,\ldots,T_n)\), optionally with a finite public signal \(P\). The adoption gain in \(G\) is nondecreasing in rivals' actions and lies in a fixed interval \([g_-,g_+]\) with \(0<g_-\le g_+<\infty\). It may be interactive. In \(B\) let \(V=\{1,\ldots,n\}\) and let \(\phi:2^V\to\mathbb R\) be normalized, symmetric and submodular:
+\[
+ \phi(\varnothing)=\phi(V)=0,\qquad \phi(A)=\phi(V\setminus A),\qquad
+ \phi(A)+\phi(D)\ge\phi(A\cup D)+\phi(A\cap D).
+\]
+In particular \(\phi(A)\ge0\). If \(A\subset V\setminus\{i\}\) is the set of adopting rivals, player \(i\)'s adoption gain in \(B\) is
+\[
+ b_i(A)=\phi(A)-\phi(A\cup\{i\}).
+\]
+These gains exhibit strategic complementarities. A familiar example is \(\phi(A)=\tfrac12\sum_{ij\in\partial A}w_{ij}\) on an undirected network, with gains \(\sum_j w_{ij}(a_j-\tfrac12)\). We do not require \(\phi\) to be a graph cut function.
+
+Play is evaluated in the least Bayes--Nash equilibrium. With finite signals it is obtained by starting all types low and activating a type whenever its conditional gain against currently active types is strictly positive. Monotonicity preserves all prior strict activations and keeps these types active in every equilibrium, by induction. At termination the resulting profile is an equilibrium, with ties at inactive types kept low. A simultaneous batch can be serialized without losing strictness. Apply this construction separately in each public branch.
+
+The resource is conditional total correlation in bits, \(\TC(T\mid B)\), or \(\E[\TC(T\mid B,P)\mid B]\) when there is a public signal. Total correlation was introduced by Watanabe \cite{Watanabe}. For any law, \(\TC(T)=\sum_i H(T_i)-H(T)=D(\mathcal L(T)\|\bigotimes_i\mathcal L(T_i))\). This is a measure of dependence, not total messages, marginal communication or hidden common randomness. Public conditioning matters: ignoring an observed decoding key can obscure dependence that players see conditional on the key.
+
+Define the separating cost and forest sum by
+\[
+ \lambda_{ij}=\min_{A:\,i\in A,\,j\notin A}\phi(A),\qquad {\cal F}(\lambda,r)=\max_{F\ {\rm forest}}\sum_{ij\in F}\lp(\lambda_{ij}/r).
+\]
+Here \(\lp(x)=\max(0,\log_2 x)\) for \(x>0\), with \(\lp(0)=0\). A maximum spanning forest of the positive similarities \(\lambda_{ij}\) works for every \(r>0\): Kruskal's order is unchanged by the nondecreasing transformation to positive log ratios. Similarities satisfy
+\(\lambda_{ik}\ge\min\{\lambda_{ij},\lambda_{jk}\}\), because every separating cut for \(i,k\) also separates one of the other two pairs. These are the flow-equivalent tree properties of minimum cuts \cite{GomoryHu}, which hold for arbitrary cut functions \cite{ChengHu}. Thus positive similarities partition players into components, and thresholding them at any positive value produces nested clusters.
+
+\begin{theorem}[Sharp dependence cost]
+\label{thm:main}
+Fix \(n,g_-,g_+\). Let \(C_p(\phi,J)\) be the infimum cost over experiments that induce all-player adoption in \(B\) with probability at least \(J\) in the least equilibrium. For \(0<J\le1\), uniformly in \(\phi,p,J\),
+\[
+ C_p(\phi,J)=J\,{\cal F}\!\left(\lambda,\frac{p}{qJ}\right)+O_{n,g_-,g_+}(1).
+\]
+The same formula holds with freely available public disclosure, when dependence is measured conditional on the disclosure. The upper construction needs no public disclosure, reaches \(J\) exactly, and also induces certain adoption in \(G\).
+\end{theorem}
+
+For \(J=1\) and a fixed potential, if the positive similarity graph has \(c\) components (including isolates), the cost is \((n-c)\log_2(1/p)+O(1)\). In the pairwise network example the forest sum can equivalently use the original edge weights \(w\), to within \(O_n(1)\). Indeed if \(\beta_{ij}\) is the greatest bottleneck weight of a path from \(i\) to \(j\), then \(\beta_{ij}/2\le\lambda_{ij}\le n^2\beta_{ij}/2\). The lower bound follows by cutting the best path. The upper follows by separating \(i\)'s component at weights strictly larger than \(\beta_{ij}\). The forest on the complete bottleneck similarities and that on the original weights have the same multiset of positive merge levels, because the threshold components coincide at every level. For example, the three-node chain with weights \(1,p^\gamma\) costs \([1+(1-\gamma)_+]\log_2(1/p)+O(1)\) bits for full adoption. This example illustrates why a fixed-graph result alone does not price weak links.
+
+\section{Lower bound}
+Serialize all strict activations. At a prefix, let \(A\) be the random set of players whose realized type has activated. For any bad-state draw the sum of gains used at activation among the prefix types is \(-\phi(A)\) by telescoping. Expected credit from the good state at that prefix is at most \(pn g_+\), irrespective of the messages or the good-state interaction. Summing the type inequalities up to the prefix gives \(q\,\E_B\phi(A)\le pn g_+\). Therefore each positive pair satisfies, at every prefix,
+\begin{equation}
+ \Prb_B(\text{exactly one endpoint belongs to } A)
+ \le \frac{pn g_+}{q\lambda_{ij}}.                 \label{eq:cut}
+\end{equation}
+
+\begin{lemma}[Rank agreement]
+\label{lem:rank}
+Let \(X,Y\) have finite disjoint supports in a common ordered set. If their below-cutoff indicators disagree with probability at most \(\delta\) at every cutoff, then \(I(X;Y)\ge\lp(1/\delta)-C_0\) for an absolute constant.
+\end{lemma}
+\begin{proof}
+For \(0<\delta<1/2\), the two marginal CDFs differ at most by \(\delta\), and each atom of either law has mass at most \(2\delta\) by the two cuts adjacent to that atom. Expanding a CDF difference in its jumps gives \(\E|F_X(X)-F_X(Y)|\le\delta\): the jump sizes sum to one and a jump is counted only when that cutoff separates the ranks. Independently jitter within the realized marginal CDF intervals: put \(U=F_X(X-)+W_1\Prb(X'=X)\) and \(V=F_Y(Y-)+W_2\Prb(Y'=Y)\), with \(W_1,W_2\) independent uniforms and \(X',Y'\) independent copies. Then \(U,V\) are uniform on \([0,1]\). By the same jump expansion \(\E|F_X(X-)-F_X(Y-)|\le\delta\); the CDFs differ by at most \(\delta\); and atoms have mass at most \(2\delta\). Hence \(\E|U-V|\le\delta+\delta+2\delta+2\delta=6\delta\). Quantize into \(M=\lfloor1/\delta\rfloor\) equal bins; both indices are uniform on \(M\) values and their difference \(D_0\) has \(\E|D_0|\le7\). Comparison to reference masses \(2^{-|d|}/3\) bounds \(H(D_0)\le\log_2 3+\E|D_0|\). Thus the quantized pair has mutual information at least \(\log_2 M-O(1)\). Local randomization and quantization cannot increase mutual information. Nonnegativity covers \(\delta\ge1/2\); disjoint nonempty supports cannot have \(\delta=0\).
+\end{proof}
+
+Let \(E\) denote all-adopt in \(B\), of probability \(a>0\) conditional on \(B\). On \(E\) each player's rank is finite, and player supports are disjoint by the serialization. Condition \eqref{eq:cut} on \(E\) and divide by \(a\). Applying Lemma \ref{lem:rank} gives edge information at least \(\lp(qa\lambda_{ij}/p)-O_{n,g_+}(1)\). Root any forest and apply the entropy chain rule, bounding each nonroot's conditional entropy by that conditional only on its parent, so \(\TC(T\mid B,E)\ge\sum_{ij\in F} I(T_i;T_j\mid B,E)\).
+
+The success event is a rectangle in type space: each player's label is in that player's active set. The product of unconditional bad-state marginals, conditioned on this rectangle, is still a product. Decompose relative entropy against this reference by \(E\), and use that divergence to any product bounds total correlation below. This gives \(\TC(T\mid B)\ge a\TC(T\mid B,E)\). Thus the lower bound is \(a{\cal F}(\lambda,p/(qa))-O(a)\); each summand \(a\lp(qa\lambda_{ij}/p)\) is nondecreasing in \(a\), so the stated bound follows for \(a\ge J\).
+
+For public signals, let \(p_s,q_s\) be the joint masses of \(G,B\) and branch \(s\), and \(d_s=q_s a_s\) its joint bad success mass. Use any one fixed forest across all branches. Convexity of \(x\lp(wx)\) and its perspective gives
+\[
+ \sum_s d_s\lp(w d_s/p_s)\ \ge\
+ \Big(\sum_s d_s\Big)\lp\!\left(w\sum_s d_s/p\right).
+\]
+For a positive edge a branch cannot have \(p_s=0,d_s>0\), by \eqref{eq:cut} and disjoint ranks on success. Zero-success branches contribute zero. Divide by \(q\) and maximize over the common forest.
+
+
+\section{Matching experiment}\label{sec:matching}
+\subsection{Localization of incentives}
+Put \(d_i(S)=\phi(S\cup\{i\})-\phi(S)=-b_i(S)\). Submodularity makes \(d_i\) nonincreasing, and symmetry makes \(b_i\) odd under complementation of its argument within \(V\setminus\{i\}\).
+
+\begin{lemma}
+\label{lem:interaction}
+For distinct \(i,j\) and \(R\subseteq V\setminus\{i,j\}\), \(0\le b_i(R\cup\{j\})-b_i(R)\le 2\lambda_{ij}\).
+\end{lemma}
+\begin{proof}
+Choose a cut \(A\) with \(i\in A,j\notin A\). Order \(A\) so that \(i\)'s predecessors are \(R\cap A\). The difference between adding \(A\) to the empty set and adding it to \(A^c\) telescopes to
+\[
+ 2\phi(A)=\sum_{k\in A}[d_k(A_{<k})-d_k(A_{<k}\cup A^c)].
+\]
+All terms are nonnegative. In the \(i\) term, add \(A^c\) with \(R\cap A^c\) first and \(j\) next. That term is itself a sum of nonnegative changes, including \(d_i(R)-d_i(R\cup\{j\})\). Minimize over \(A\).
+\end{proof}
+
+For \(C\) containing \(i\), let
+\[
+ h_i^C(S)=\tfrac12\{b_i(S\cap C)-b_i((C\setminus\{i\})\setminus S)\}.
+\]
+This depends only on the preceding actors in \(C\), and changes sign when that preceding set is complemented within \(C\setminus\{i\}\). For \(D\subset C\) containing \(i\), comparing the respective two arguments in the complement difference, using Lemma \ref{lem:interaction}, yields
+\[
+ |h_i^C(S)-h_i^D(S)|\le 2\sum_{j\in C\setminus D}\lambda_{ij}.
+\]
+Take a maximum spanning tree in each positive component. The tree path between \(i,j\) within a component has bottleneck exactly \(\lambda_{ij}\): maximality gives at least \(\lambda_{ij}\), and the similarity inequality gives at most it. Use its Kruskal clusters, breaking merge ties arbitrarily. At a merge of weight \(m\), the two merging children have cross similarities exactly \(m\), and the merged cluster is a connected subtree with internal weights at least \(m\). Thus along each player's chain of clusters, the difference \(h_i^C-h_i^D\) at the merge is bounded by \(2nm\); it is odd under order reversal in \(C\). These differences telescope to \(b_i\): the singleton term is zero and the positive-component term equals \(b_i\) because all outside coordinate influences vanish. An isolate's bad gain is zero.
+
+\subsection{The experiment}
+For full adoption put \(r=p/q\). Work in a positive component with maximum similarity \(W>0\) and root its tree. Set \(K=\max(1,\lceil W/r\rceil)\). For tree edge \(f\), set
+\[
+  L_f=\max(1,\min(K,\lfloor W/\lambda_f\rfloor)).
+\]
+Assign distinct indices \(k(f)\) starting at zero, and fix an integer \(M>\sum_f 2^{k(f)}\) bounded by a function of \(n\). Draw \(D_*\) uniformly on \(1,\ldots,A_0K\) and independent jumps \(Z_f\) each uniform on
+\[
+ \{\,\pm(M\ell+2^{k(f)}):\ell=1,\ldots,L_f\,\}.
+\]
+The integer \(A_0\) will be chosen in terms of \(n,g_-\). The bad-state message of each vertex is \(X_i=D_*+\sum_{f\in{\rm path}({\rm root},i)} Z_f\). Use independent draws across components. Any realized pair of labels within a component is distinct: modulo \(M\) their difference is a nonzero signed sum of distinct powers of two, with magnitude below \(M\). Consider increasing label order, breaking cross-component ties arbitrarily.
+
+For player \(i\) and a merge of weight \(m\), let \(\sigma_i=h_i^C-h_i^D\) be its local gain increment at that order. Flip the signs of all internal jumps of \(C\). Their joint law is invariant. Inside \(C\) the flip reverses order, because the common root-to-cluster path cancels in each comparison. Hence it negates \(\sigma_i\). It changes the translation of \(D_*\) in \(X_i\) by at most \(c_n\min(K,W/m)\), since all flipped tree edges have weight at least \(m\). The total variation of two equally long translated discrete uniforms is at most the displacement divided by their length. Average the signed label measure with its flipped expression and use \(|\sigma_i|\le2nm\), obtaining
+\[
+ \sum_x\left|\E_B[\sigma_i\mathbf1\{X_i=x\}]\right|
+ \le \frac{c'_n m\min(K,W/m)}{A_0K}
+ \le \frac{c'_n r}{A_0}.
+\]
+This inequality controls the sum of debits over labels, including near the support boundaries.
+
+Summing over the at most \(n-1\) increments bounds each actor's negative bad-state gain mass by \(c''_n r/A_0\). Finance these debits by good-state conditional probabilities. At each label assign enough probability that its good gain even at \(g_-\) strictly exceeds the negative bad mass scaled by \(q/p\). The sum of required probabilities before strict crumbs is below \(1/2\) for \(A_0\) large enough; spread strictly positive crumbs across the finite labels and use a good-only label for any surplus. Couple good marginals independently; the lower bound \(g_-\) allows arbitrary good-state strategic interaction. An isolate can use a single label of positive good mass. All prescribed labels activate strictly in the witness order, so the least equilibrium has full adoption.
+
+\subsection{Entropy and partial targets}
+The root label recovers \(D_*\), and adjacent differences recover all tree jumps. Joint entropy in the component is therefore \(\log_2(A_0K)+\sum_f\log_2(2L_f)\). Each marginal support is in an integer interval of length \(O_{n,A_0}(K)\). This bounds component total correlation by
+\[
+ \sum_f\log_2(K/L_f)+O_{n,A_0}(1)
+ =\sum_f\lp(\lambda_f/r)+O_{n,A_0}(1).
+\]
+For the last equality, \(K\) is within a factor two of \(\max(1,W/r)\), and \(L_f\) within a factor two of \(\min(K,W/\lambda_f)\). Errors in the logarithms are uniformly bounded. Summing over independent components gives the full-adoption result.
+
+For exact \(0<J<1\), use the experiment on all \(G\) draws and fraction \(J\) of \(B\) draws, at odds \(p/(qJ)\). Give everyone a disjoint failure label in the other \(B\) draws. These labels reveal the failure branch, in which all-low is the least equilibrium since each actor's gain against all-low is \(-\phi(\{i\})\le0\). The common tag contributes \((n-1)h_2(J)\) bits to \(J\) times within-success total correlation. Binary entropy \(h_2(J)\le1\); the uniform upper bound follows.
+
+\section{General payoffs: feasibility and slack-adjusted cuts}
+\label{sec:general}
+In this section the bad cost potential \(\phi\) is any submodular function with \(\phi(\varnothing)=0\); it need not be symmetric, nonnegative, or zero at \(V\). We first consider exact full bad-state adoption and constant positive good-state gains \(g_i\in[g_-,g_+]\). Write \(r=p/q\), \(b_i=r g_i\), and let
+\[
+ \rho(A)=b(A)-\phi(V)+\phi(V\setminus A),\qquad b(A)=\sum_{i\in A}b_i .
+\]
+For a vector indexed by players, its value at a set denotes the sum of its coordinates. In this section \(b_i\) denotes this scaled budget, not the bad-state gain function of Section~\ref{sec:game}.
+
+Define the \emph{principal slack blocks} as follows. Begin with \(S_0=\varnothing\). Given \(S_{j-1}\), pick the inclusion-maximal minimizer \(C_j\ne\varnothing\), among subsets of \(V\setminus S_{j-1}\), of
+\[
+ \frac{\rho(S_{j-1}\cup C_j)-\rho(S_{j-1})}{|C_j|}.
+\]
+Call this level \(s_j\), set \(S_j=S_{j-1}\cup C_j\), and write \(s_i=s_j\) for \(i\in C_j\). This is the principal partition of the submodular function \(\rho\); the vector \(s\) it defines is the lexicographically optimal base of \(\rho\) for uniform weights \cite{Fujishige,Fujishige2009}. The economic inputs here are the good-state funding budgets and the cost of putting a specified group last in the bad state. Set \(c_i=b_i-s_i\), \(\psi(A)=\phi(A)-c(A)\), \(H_j=V\setminus S_j\), and, within block \(C_j\),
+\[
+ \psi_j(A)=\psi(H_j\cup A),\qquad
+ \lambda^j_{ik}=\min_{\substack{A\subseteq C_j\\|\{i,k\}\cap A|=1}}\psi_j(A).
+\]
+Unlike the symmetric case both separating directions must be considered.
+
+\begin{theorem}[General submodular costs]
+\label{thm:general}
+Exact full adoption in \(B\) is possible in the least equilibrium if and only if \(\rho(A)>0\) for every nonempty \(A\). On this feasible set the infimum of conditional total correlation is
+\[
+ \sum_j {\cal F}(\lambda^j,r+s_j)+O(1).
+\]
+The additive constant is uniform for fixed \(n,g_-,g_+\) and bounded \(\max_A|\phi(A)|\), including when the strict feasibility margin tends to zero. The lower bound needs no bound on \(\phi\); its constant depends only on \(n\) and \(g_+\). Free public disclosure does not change the formula when cost is measured conditional on the public signal. The upper construction uses finite private labels, no public disclosure, and also induces full adoption in \(G\).
+\end{theorem}
+
+\paragraph{Partition properties and necessity.}
+In any bad-state order, the summed marginal costs of actors in \(A\) are bounded below by \(\phi(V)-\phi(V\setminus A)\): place all other actors before them, which can only decrease their costs by submodularity. Strict activation and available good-state credit require the expected sum to be strictly less than \(b(A)\). For each actor \(i\), summing the strict activation inequalities of its types with positive bad-state probability gives \(\E_B[\text{cost of } i]<p\,g_i/q=b_i\); summing over \(i\in A\) gives the strict inequality. Thus all subset tests are necessary. These tests are the strict sequential obedience condition of \cite{MOT} in potential form (their Proposition~A.2, with potential \(p\,g(S)-q\,\phi(S)\)); since \(G\) is a dominance state, their Theorem~A.1 also yields sufficiency. We include the short argument because the slack vector it produces is used below.
+
+The minimizing sets at each step are closed under union, because \(\rho\) is submodular and subtracting the minimal ratio times cardinality has minimum zero, including at the empty set. Hence a unique maximal choice exists. The levels are strictly increasing: a lower or equal ratio in the next contraction would contradict respectively minimality or maximality at the preceding step. The first level is positive under the subset tests. The vector \(s\) satisfies \(s(S_j)=\rho(S_j)\), \(s(V)=\rho(V)\) and \(s(A)\le\rho(A)\) for every \(A\). For the inequality, add the portions \(A\cap C_j\) in block order and use diminishing returns to bound each increment below by the corresponding increment with all of \(S_{j-1}\) present, which is at least \(s_j|A\cap C_j|\) by minimality. Passing to complements shows \(c(A)\le\phi(A)\), \(c(V)=\phi(V)\), and \(c(H_j)=\phi(H_j)\). Thus \(\psi_j\) is submodular, nonnegative, and zero at its two endpoints. Its values are uniformly bounded on bounded raw payoffs: each coordinate of \(c\) lies between \(\phi(V)-\phi(V\setminus\{i\})\) and \(\phi(\{i\})\).
+
+\subsection{Lower bound with heterogeneous slack}
+Fix block \(C=C_j\), earlier principal blocks \(L=S_{j-1}\), and later blocks \(H=H_j\). In each realized bad-state activation order move \(L\) to the end, preserving internal orders, by adjacent swaps. Whenever an outsider crosses an \(L\) actor to move earlier, the outsider's marginal cost increases, and the \(L\) actor's cost decreases by the same amount. The equality holds because the sum of the two adjacent costs is independent of their order. Total leakage into outsiders is therefore the decrease in the order cost of \(L\). The ending cost of \(L\) is \(\phi(V)-\phi(V\setminus L)=c(L)\), by the tight complementary cut. If \(\ell\) denotes expected leakage, then \(0\le\ell\le b(L)-c(L)=s(L)\le n s_j\). Moving \(H\) to the beginning then reduces all costs of actors in \(C\).
+
+At any true activation-prefix cutoff let \(A\) be the subset of \(C\) that has activated in the realized draw. Its relative order in \(C\) has been preserved. Its projected bad cost after both reorderings is \(\phi(H\cup A)-\phi(H)\), and its expected original prefix cost is no more than \(b(C)\) by the incentive inequalities. Thus
+\[
+ \E_B\psi_j(A)\le b(C)+\ell+|C|s_j=O(r+s_j),
+\]
+where we used \(-c(A)\le |C|s_j\). Apply Lemma \ref{lem:rank} with the resulting straddle bound at each pair, and aggregate across a forest in each block. Their union is a forest, so the estimates add.
+
+With public disclosure apply the same global partition in each branch. Conditional on \(B\) and a branch \(z\), the preceding estimate uses \(b_z(C)+\ell_z+|C|s_j\), with \(b_z\) the branch good credit and \(\ell_z\) the expected branch leakage against the same \(c(L)\). Both terms are nonnegative, and their bad-state averages are bounded respectively by \(b(C)\) and \(s(L)\). Exact full adoption in \(B\) is branchwise full wherever the branch has bad-state mass. Convexity of \(x\mapsto \lp(\lambda/x)\) gives the same bound after averaging over branches. The principal partition is not recomputed branch by branch.
+
+\subsection{Asymmetric cut construction}
+We give a construction for a block with residual cost potential \(\chi=\psi_j\), whose endpoints are zero and whose values are nonnegative. It also works for any normalized nonnegative submodular \(\chi\) with \(\chi(V)=0\), independent of how it was obtained.
+
+At a nonsingleton node choose a minimum nontrivial directed cut \(A\), of cost \(m=\chi(A)\), with complement \(D\) of cost \(M_0=\chi(D)\). Draw the block order with \(D\) first with probability \(t=m/(m+M_0)\), taking \(t=0\) if the denominator vanishes. The expected residual child potentials, for \(S\subseteq A\) and \(T\subseteq D\), are
+\[
+ \chi_A(S)=(1-t)\chi(S)+t[\chi(D\cup S)-M_0],
+ \qquad
+ \chi_D(T)=(1-t)[\chi(A\cup T)-m]+t\chi(T).
+\]
+Both are submodular and zero at endpoints. For disjoint \(X,Y\), the cross term \(\chi(X)+\chi(Y)-\chi(X\cup Y)\) is nonnegative and nondecreasing in either set, by submodularity. Hence
+\[
+ \chi(S)-m\le \chi_A(S)\le\chi(S),\qquad
+ \chi(A\cup T)-m\le\chi_D(T)\le\chi(A\cup T).
+\]
+These inequalities imply nonnegativity on all interior child cuts by minimality of \(m\). The children use independent recursive order draws, also independent of their parent's order. The signed deviation of any actor's cost from its averaged child marginal has conditional mean zero for each given within-child predecessor set. The difference of its two possible marginal costs is at most \(m+M_0\): each mixed discrete derivative is nonnegative in this difference of costs, and telescoping all cross derivatives over the split gives \(m+M_0\). Thus the deviation has conditional expected absolute value at most \(2m\). Continue to singletons, whose cost is zero. For each actor its original centered cost is the sum of these deviations, so its mean is exactly zero.
+
+For two actors staying together in one child, their minimum separating cost changes by at most \(m\). For the lower bound, view a child cut as a parent cut (in the second child adjoin \(A\)) and use the displayed inequalities. For the upper bound, project a minimizing parent cut \(Q\) to \(Q\cap A\) or \(Q\cup A\): submodularity gives \(\chi(Q\cap A)+\chi(Q\cup A)\le\chi(Q)+m\), with nonnegative terms. A pair separated at this node has local separating cost exactly \(m\). Let \(h\) be the largest cut value at the node and its ancestors. For any pair separated here, its original block cost \(\lambda\) satisfies
+\[
+  \lambda/n\le h\le 2^n\lambda.
+\]
+Indeed its local cost differs from the original by at most the sum of preceding cut values, so \(\lambda\le n h\). At every ancestor containing the pair its minimum cut is at most the pair's local cost, so a cumulative error bound starts at zero and obeys \(E\mapsto\lambda+2E\). This gives the upper comparison, including zero-cost splits.
+
+\paragraph{Labels and geometric smoothing.}
+In block \(j\) set \(P_0=r+s_j>0\), \(K=\max(1,\lceil1/P_0\rceil)\). At a node with running scale \(h\), use integer spacing \(L_h=\max(1,\min(K,\lfloor1/h\rfloor))\), with \(L_0=K\). Independently jitter one fixed child by a uniform integer in \(0,\ldots,L_h-1\). The later child also receives an order-dependent positive displacement \(B_d L_h\), where \(d\) is the node's depth and \(B_d=4^{n-d+1}\). Offsets add down the path. The descendant scales never increase and \(\sum_{e>d}(B_e+1)+1<B_d\); thus all realized labels in the earlier child precede those in the later child. The displacement from this split and all lower splits is \(O_n(L_h)\). Add to every label in the block a common independent integer \(Z\) with distribution proportional to \(\exp(-\gamma|z|)\), \(\gamma=\eta\min(P_0,1)\), with a small fixed \(\eta>0\). Use a separate seed in each principal block, and put blocks in order from highest to lowest slack; the private label includes its block. There are no cross-player ties within the realized ordering. This geometric seed is an intermediate construction; it will be truncated for finite signals.
+
+Fix an actor \(i\) of the block and a split at depth \(d\) on its path, with cut value \(m\) and running scale \(h\ge m\). Write \(T_i=Z+O_{<d}+O_{\ge d}\), where \(O_{<d}\) collects the jitters and displacements of the splits above depth \(d\), and \(O_{\ge d}\) those of this split and of the splits below it on the path of \(i\). Let \(\Delta_d\) be the deviation of the actor's cost at this split from its averaged child marginal. It is a function of this split's order coin and of the actor's within-child predecessor set, and that set depends only on the coins inside the child. Hence \(\Delta_d\) is independent of \((Z,O_{<d})\), \(\E\Delta_d=0\), and \(\E|\Delta_d|\le 2m\). Therefore
+\[
+ \E\big[\Delta_d\mathbf 1\{T_i=x\}\big]
+ =\E\big[\Delta_d\{P_Z(x-O_{<d}-O_{\ge d})-P_Z(x-O_{<d})\}\big],
+\]
+because the subtracted term has mean \(\E\Delta_d\,\E P_Z(x-O_{<d})=0\). Spacings do not increase down the tree and \(\sum_{e>d}(B_e+1)+1<B_d\), so \(0\le O_{\ge d}\le 2B_dL_h\) and \(0\le O_{<d}+O_{\ge d}\le\kappa K\) with \(\kappa=2B_0=2\cdot4^{n+1}\). For the geometric probability \(P_Z(x)\),
+\[
+ \frac{P_Z(x-a)}{P_Z(x-a')}\in
+ [\exp(-\gamma|a-a'|),\exp(\gamma|a-a'|)] .
+\]
+We have \(\gamma K\le2\eta\), and we take \(\eta\le1/(2\kappa)\), so \(\gamma\kappa K\le1\). Then \(|P_Z(x-a-a')-P_Z(x-a)|\le(e-1)\gamma a'\,P_Z(x-a)\le e(e-1)\gamma a'P_Z(x)\) for all offsets \(a,a'\ge0\) that occur, and \(\Prb(T_i=x\mid B)\ge e^{-1}P_Z(x)\). Consequently
+\[
+ \big|\E\big[\Delta_d\mathbf 1\{T_i=x\}\mid B\big]\big|
+ \le 2m\cdot e^2(e-1)\,\kappa\gamma L_h\,\Prb(T_i=x\mid B)
+ \le 26\kappa\,\gamma\, mL_h\,\Prb(T_i=x\mid B).
+\]
+If \(h\le1\) then \(L_h\le1/h\) and \(mL_h\le1\); if \(h>1\) then \(L_h=1\) and \(mL_h=m\le\Phi\), where \(\Phi\) bounds \(\chi\) and is at most \((2n+1)\max_A|\phi(A)|\). A split with \(m=0\) has \(t=0\) and \(\Delta_d=0\). The actor's cost is \(c_i+\sum_d\Delta_d\), since the singleton term is zero. Summing over at most \(n-1\) splits and using \(\gamma\le\eta P_0\), the expected actual cost conditional on any own label differs from \(c_i=b_i-s_j\) by at most \(C\eta P_0\), with \(C=26\kappa n\max(1,\Phi)\).
+
+Choose \(\eta\) small using \(n,g_-\) and the raw cost bound. If \(s_j<g_-r/2\), the mean \(c_i\ge g_-r/2\) and the last estimate keeps every conditional cost nonnegative. Then the \emph{sum of positive cost mass over labels} equals exactly \(c_i<b_i\), whatever the strict margin. Otherwise \(P_0\le(1+2/g_-)s_j\), and the error is at most \(s_j/2\), yielding positive mass strictly below \(b_i\) again. This distinction is important near the feasibility boundary.
+
+Condition \(Z\) on a sufficiently long finite interval. The joint distribution of labels and bad cost marks changes in total variation by at most the removed geometric tail. Consequently the integrated positive cost mass changes by at most twice the maximum absolute cost times that tail. Choose the tail so small that twice the maximum absolute cost times the tail is below the strict funding margin; there is no need for a uniform support cutoff. Assign good-state probabilities covering all remaining positive debits with strict crumbs, and place any surplus on a good-only label. The order is then strictly activated, proving feasibility.
+
+\paragraph{Entropy.}
+Given the order coins, take a representative leaf in each node by always following the unjittered child. The root representative identifies its seed up to a known offset. Differences between representatives of the two children isolate the node's jitter after subtracting known order offsets. Thus the conditional joint entropy is at least \(H(Z)+\sum_{\rm splits}\log_2 L_h\). This injectivity persists after truncation. Choose the tail at most \(1/2\), so the truncated seed has maximum atom \(O(\gamma)\) and expected absolute size \(O(1/\gamma)\). Its entropy is at least \(\log_2(1/\gamma)-O(1)\). The absolute first moments of individual labels are also \(O_n(1/\gamma)\), giving \(H(T_i)\le\log_2(1/\gamma)+O(1)\) by comparison with a discrete geometric distribution of comparable scale. The block total correlation is therefore no more than
+\[
+ \sum_{\rm splits}\lp(h/P_0)+O(1)
+   ={\cal F}(\lambda^j,P_0)+O(1).
+\]
+For the second equality every pair is separated at a unique split, where its original cost and \(h\) are within the fixed factors established above. The complete graph assigning that height to each split pair has a maximum spanning tree with one merge at each split, since heights weakly increase down the tree. Taking positive log ratios changes by a bounded amount per edge under fixed-factor distortion. Independent block draws add their costs. This completes Theorem \ref{thm:general}.
+
+
+\subsection{A target probability of success}
+The same constant-good-gain model gives a sharp reduction for a target \(0<\alpha\le1\). Compute the principal blocks, levels \(s_j'\), and costs \(\lambda^{\prime j}\) at the \emph{effective odds} \(r'=r/\alpha\), with budgets \(b'=b/\alpha\).
+
+\begin{theorem}[Partial success under general submodular costs]
+\label{thm:partial-general}
+The target \(\Prb(\text{all adopt}\mid B)\ge\alpha\) is feasible exactly when the subset tests of Theorem \ref{thm:general} hold at effective odds \(r'\). When feasible, the infimum of conditional total correlation is
+\[
+ \alpha\sum_j {\cal F}(\lambda^{\prime j},r'+s_j')+O(1).
+\]
+The constant has the same uniformity as in Theorem \ref{thm:general}, also over \(\alpha\). The formula remains valid with public disclosure and a cost conditional on it.
+\end{theorem}
+
+\begin{proof}
+Feasibility at effective odds is again Proposition~A.2 of \cite{MOT}, applied to the outcome with all-adopt probability \(\alpha\) in \(B\). For necessity of feasibility, put \(k(C)=\phi(V)-\phi(V\setminus C)\). If any strict subset test fails, choose a nonempty \(C\) maximizing \(k(C)-b'(C)\) over all subsets including the empty set. For each \(T\subseteq C\), compare \(C\) with \(C\setminus T\) to obtain
+\[
+ \phi((V\setminus C)\cup T)-\phi(V\setminus C)\ge b'(T)\ge0.
+\]
+In any partial bad-state outcome, the summed costs of the active \(C\) actors are bounded below by this expression with \(T\) their active subset: putting all outside actors before them can only reduce their costs. In a full outcome the bound is \(k(C)\). An actual success probability \(J\ge\alpha\) would therefore require expected cost at least \(J k(C)\ge b(C)\). This contradicts strict activation and the good-state budget; the positive success probability ensures active types of \(C\) occur.
+
+For sufficiency and the cost upper bound, use the full-adoption construction for \(r'\) on an \(\alpha\) fraction of \(B\) and all of \(G\). Give the remaining draws disjoint pure-\(B\) failure labels. The least equilibrium of that branch may itself adopt, which poses no problem for a lower bound target. The tag adds at most \(n-1\) bits to the \(\alpha\)-weighted full-adoption cost.
+
+For the converse cost bound, use the effective partition in every branch and the rank order of actually active types, writing \(c'=b'-s'\). In a bad-state draw move only active \(L=S_{j-1}\) actors to the end of the active order. Their resulting total cost is at least \(c'(L_{\rm act})\), where \(L_{\rm act}\) denotes their active subset. In fact making all outside actors fictitiously active and earlier would only lower that cost, to \(\phi((V\setminus L)\cup L_{\rm act})-\phi(V\setminus L)\ge c'(L_{\rm act})\) by the tight complementary cut and the base inequality. Adjacent swaps therefore impose expected leakage into \(C_j\) bounded by \(b(L)+|L|s_j'\). As before, moving \(H_j\) early, including any fictitious inactive \(H_j\) actors, only lowers the projected \(C_j\) costs. At any true cutoff, the expected local potential \(\psi_j'\) of the active \(C_j\) subset is at most \(b(C_j)+b(L)+n s_j'\). Conditional on actual success, divide this bound by \(J\). Lemma \ref{lem:rank}, the success rectangle, and forest aggregation give the claimed result, since
+\[
+ J\lp\!\left(\frac{J\lambda}{r'+s_j'}\right)
+ \ge \alpha\lp\!\left(\frac{\lambda}{r'+s_j'}\right)-O(1)
+\]
+uniformly, by \(J\log_2(1/J)=O(1)\).
+
+For public pooling the conditional prefix bound at \(z\) uses \(U_j(z)=b_z(C_j)+b_z(L)+n s'_j\). Its bad-state average is \(O(r'+s_j')\). The conditional success rectangle and Lemma \ref{lem:rank} give the terms \(J_z\lp(\lambda J_z/U_j(z))\) for the same globally chosen forests. The perspective of \(x\lp(\lambda x)\) is convex, so averaging yields at least \(J\lp(\lambda J/\E_B U_j)\) per edge, up to constants. This proves the public version as well.
+\end{proof}
+
+
+\begin{theorem}[Balance without symmetry]\label{thm:balance}
+Theorem \ref{thm:main}, including arbitrary \(J\) and interactive \(G\) gains, continues to hold if symmetry is replaced by \(\phi(A)\ge0\) for every \(A\) and \(\phi(V)=0\), with \(\lambda_{ij}\) the minimum over cuts separating \(i,j\) in either direction.
+\end{theorem}
+\begin{proof}
+The prefix and rank lower bound did not use symmetry. For the upper, apply the asymmetric recursion to \(\chi=\phi\), as one block, with mean cost zero. Let \(W=2^n\max_{ik}\lambda_{ik}\); every running scale is at most \(W\) by the pair-scale comparison. If \(W=0\), all order deviations are zero and a deterministic order suffices. Otherwise set \(K=\max(1,\lceil W/r\rceil)\), choose \(L_h=\max(1,\min(K,\lfloor W/h\rfloor))\) with \(L_0=K\), and use a uniformly distributed common seed on \(1,\ldots,A_0K\) rather than the geometric seed. With \(Z\) replaced by the uniform seed \(D_*\), the same decomposition and independence give
+\begin{align*}
+ \sum_x\big|\E[\Delta_d\mathbf 1\{T_i=x\}\mid B]\big|
+ &\le \E\Big[|\Delta_d|\sum_x\big|\Prb(D_*=x-O_{<d}-O_{\ge d})-\Prb(D_*=x-O_{<d})\big|\Big]\\
+ &\le 2m\cdot\frac{2\cdot2B_dL_h}{A_0K},
+\end{align*}
+because two equally long translated discrete uniforms differ in total variation by at most the displacement divided by their length. Every running scale is at most \(W\), so \(L_h\le W/h\le W/m\) when \(m>0\), and \(mL_h\le W\le rK\). Each split therefore contributes at most \(8B_0r/A_0\), and summing over at most \(n-1\) splits bounds each actor's positive bad-state debit mass by \(8nB_0r/A_0\). For sufficiently large \(A_0\) (\(A_0>16nB_0/g_-\) suffices) the worst-case good-state gain \(g_-\) covers all positive debits with strict crumbs. Joint recoverability and marginal interval bounds give the forest entropy estimate as before, with \(K/L_h\) within a constant factor of \(\max(1,h/r)\). This version is uniform in the magnitude of \(\phi\). For \(J<1\), use odds \(p/(qJ)\) in the success part and an all-low bad-state failure branch as before. This finishes the upper bound.
+\end{proof}
+
+\section{Scope and programs}\label{sec:scope}
+The order is a proof device, not a schedule observed by players. The results price conditional dependence, not label cardinality or the number of bits sent by a specific code. Label cardinality, finite implementation, the value of message capacity and expected communication are studied in companion papers \cite{AtRate,AtFinite,AtCapacity,AtExpected}. Symmetry gives a particularly direct construction. With asymmetric cuts, the construction uses biased order draws to balance each child; for unbalanced potentials it also uses a geometric common seed to preserve strictly feasible funding.
+
+The accompanying programs check finite constructions in exact arithmetic. The first, \texttt{check\_network\_construction.py}, builds the tree-offset experiment of Section~\ref{sec:matching} for pairwise networks, taking the tree and the jump lengths from the edge weights rather than from the separating costs. It verifies the bad-state gain at every label and strict activation with good-state funding in four fixtures. The second, \texttt{check\_submodular\_example.py}, does the same for the nonpairwise potential \(\phi(A)=\min(|A|,4-|A|)\) on four players. There, one player's influence on another changes with the number of other adopters, which is impossible in a pairwise weighted cut. This program verifies the six separating costs, the exact bad-state signal law, and strict activation. The third, \texttt{check\_principal\_partition.py}, computes the slack blocks, the base vectors and the directed-cut recursion of Section~\ref{sec:general} for two fixtures, including a signed unbalanced potential near the strict feasibility boundary. It verifies strict activation for a simpler signal law, a uniform base plus the rank in the drawn order, not for the smoothed labels of Section~\ref{sec:general}. These programs report support bounds on total correlation, not its value. They do not check the lower bounds or the uniform entropy estimates. A fourth program, \texttt{check\_independent.py}, written from the statements of the text alone, tests the principal partition and the feasibility criteria on random potentials, computes the least equilibrium of explicit experiments directly, and builds the experiment of Section~\ref{sec:matching} as written with its exact total correlation.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first draft were obtained mainly with Astra~6.2; Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:main}, \ref{thm:general}, \ref{thm:partial-general} and~\ref{thm:balance}, Lemmas~\ref{lem:rank} and~\ref{lem:interaction}, and the remarks after Theorem~\ref{thm:main} are proved in the text; the proofs contain no computer-assisted step. The exact feasibility test of Theorems~\ref{thm:general} and~\ref{thm:partial-general} is due to Morris, Oyama and Takahashi \cite{MOT}: for these payoffs it is their strict sequential obedience condition in potential form (their Proposition~A.2), and sufficiency also follows from their Theorem~A.1. The text gives a short proof because the slack vector it produces is used later; what is new here is the dependence cost. Quoted and not proved here: that the vector of slack levels is the lexicographically optimal base of \(\rho\) \cite{Fujishige,Fujishige2009}, which no proof uses, and the results of the works discussed under related work. Every proof was checked again, step by step, in a separate AI-assisted check. It found no false theorem. Two steps that were only sketched, the geometric smoothing estimate of Section~\ref{sec:general} and the uniform-seed estimate in the proof of Theorem~\ref{thm:balance}, are now written out in full with explicit constants; the growth claim of the introduction now states that the potential is balanced, which it needs; and the abstract now states what the additive term depends on and the factor for a target probability. The steps of the proofs were also tested by separate programs in exact rational arithmetic. On 300 random symmetric submodular potentials with 3 to 5 players they confirmed Lemma~\ref{lem:interaction}, the similarity inequality, the cross similarities at Kruskal merges and the telescoping of the cluster increments. On 300 random signed submodular potentials with 2 to 4 players they confirmed the properties of the principal partition, and the projection inequality of Section~\ref{sec:general} over every order and every block prefix. On 200 recursions they confirmed the claims of the directed-cut recursion, including the pair-scale comparison and the exact zero mean. A floating-point computation of the smoothed labels of Section~\ref{sec:general} for five block potentials showed that the error of the smoothing estimate, divided by \(\eta P_0\), converges as \(\eta\to0\) and stays bounded in \(K\); for \(\eta\) not small against \(4^{n+1}\) it was much larger, as the estimate allows. On 150 balanced nonnegative potentials the formulas of Theorems~\ref{thm:general} and~\ref{thm:balance} differed by at most 4.6 bits for \(r=2^{-1}\) to \(2^{-58}\). The program \texttt{check\_independent.py}, written from the statements of the text alone, tested 240 symmetric and 290 general submodular potentials with 2 to 4 players. For the general ones an exact linear program over lotteries of activation orders, with the incentive inequalities summed over each player's types, gave a largest margin equal to the first principal level in all 290 cases (195 positive, 95 not) and a margin of exactly zero in 118 further cases made by lowering every budget by the first level, and it agreed with the subset tests at effective odds for all 792 partial targets. The program also built 257 explicit experiments from the order lottery of Section~\ref{sec:general}, computed their least equilibrium directly from all-low, and found every target reached; and it built the experiment of Section~\ref{sec:matching} exactly as written in 13 runs on five examples, where the exact total correlation exceeded the forest sum by a bounded amount that fell slowly with \(p\) (from 6.7 to 6.1 bits for a three-player chain). The three programs that came with the first draft reproduced their recorded output exactly, apart from line endings. No case contradicted the text. The existing references were checked for authors, title, year, journal, volume and pages, and the four companion texts against their DataCite records. Of Morris, Oyama and Takahashi we read the published article (Proposition~A.2, Theorem~A.1 and the example on p.~787); the descriptions of the other works were checked against their abstracts. A keyword search of arXiv, the web and GitHub on 11 December 2026 found no earlier work that prices the dependence among private signals that implement adoption, no spanning-forest formula for such a cost and no use of the principal partition in information design.
+
+\textbf{Limits:} Actions are binary and there are two states. Section~\ref{sec:general} assumes constant good-state gains; only the balanced results, Theorems~\ref{thm:main} and~\ref{thm:balance}, allow interactive ones. The constants in the \(O(1)\) terms are not computed; in Theorems~\ref{thm:general} and~\ref{thm:partial-general} they depend on a bound on the payoffs, and for unbalanced potentials the cost can stay bounded as \(p\) shrinks. The lower bounds, Lemma~\ref{lem:rank}, the public-signal versions and the geometric-seed labels of Section~\ref{sec:general} rest on the proofs alone: no program tests a lower bound as a statement about all experiments, the linear programs test only the necessary conditions that the proofs use, and good-state gains were tested only at their lower bound \(g_-\). The three programs that came with the first draft report support bounds on total correlation, not its value. Of these, \texttt{check\_network\_construction.py} builds its tree from the edge weights rather than from the separating costs, and \texttt{check\_principal\_partition.py} uses a uniform base plus the rank in the drawn order rather than the smoothed labels, and does not build the success branch of its half-success target. The random tests of the structure, the smoothing computation and the comparison of Theorems~\ref{thm:general} and~\ref{thm:balance} were made with separate programs that are not included. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The four programs are written in Python~3 and are at \url{https://github.com/tatashbar/private-correlation-cost-coordination-games}, in the folder \texttt{code}. They use the standard library and exact rational arithmetic; \texttt{check\_independent.py} uses floating point only for logarithms. \texttt{check\_network\_construction.py}, \texttt{check\_submodular\_example.py} and \texttt{check\_principal\_partition.py} (each about a second) are the three programs described in Section~\ref{sec:scope}. \texttt{check\_independent.py} has three modes, run one at a time: \texttt{struct} (about 30 seconds) tests the principal partition, the feasibility criteria by exact linear programs, the directed-cut recursion and the claims of Section~\ref{sec:matching} on random potentials; \texttt{sim} (about 10 seconds) builds explicit experiments from the order lottery and computes their least equilibrium directly; \texttt{tree} (about 15 seconds) builds the experiment of Section~\ref{sec:matching} as written and computes its total correlation exactly. The file \texttt{code/README.md} gives the command of each program and what it does not check; the saved outputs are in \texttt{code/outputs}. The proofs establish the bounds; the programs check finite instances of the constructions.\par}
+
+\begin{thebibliography}{20}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{AtExpected} Atashbar, T. (2026). Expected Communication in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25105864}{doi:10.5281/zenodo.25105864}.
+\bibitem{AtRate} Atashbar, T. (2026). How Many Private Messages Does Coordination Require? A Sharp Rate for Implementation in the Smallest Equilibrium. Zenodo. \href{https://doi.org/10.5281/zenodo.25105024}{doi:10.5281/zenodo.25105024}.
+\bibitem{AtCapacity} Atashbar, T. (2026). The Value of Private Message Capacity: Algebraic Criteria and a Hierarchy of Rates. Zenodo. \href{https://doi.org/10.5281/zenodo.25105799}{doi:10.5281/zenodo.25105799}.
+\bibitem{AtFinite} Atashbar, T. (2026). When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25105734}{doi:10.5281/zenodo.25105734}.
+\bibitem{BM} Bergemann, D., and S. Morris (2016). Bayes Correlated Equilibrium and the Comparison of Information Structures in Games. \emph{Theoretical Economics} 11(2), 487--522. \href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+\bibitem{ChengHu} Cheng, C.-K., and T. C. Hu (1991). Ancestor Tree for Arbitrary Multi-Terminal Cut Functions. \emph{Annals of Operations Research} 33(3), 199--213. \href{https://doi.org/10.1007/BF02115755}{doi:10.1007/BF02115755}.
+\bibitem{ChowLiu} Chow, C. K., and C. N. Liu (1968). Approximating Discrete Probability Distributions with Dependence Trees. \emph{IEEE Transactions on Information Theory} 14(3), 462--467. \href{https://doi.org/10.1109/TIT.1968.1054142}{doi:10.1109/TIT.1968.1054142}.
+\bibitem{CPC} Cuff, P., H. H. Permuter, and T. M. Cover (2010). Coordination Capacity. \emph{IEEE Transactions on Information Theory} 56(9), 4181--4206. \href{https://doi.org/10.1109/TIT.2010.2054651}{doi:10.1109/TIT.2010.2054651}.
+\bibitem{Fujishige} Fujishige, S. (1980). Lexicographically Optimal Base of a Polymatroid with Respect to a Weight Vector. \emph{Mathematics of Operations Research} 5(2), 186--196. \href{https://doi.org/10.1287/moor.5.2.186}{doi:10.1287/moor.5.2.186}.
+\bibitem{Fujishige2009} Fujishige, S. (2009). Theory of Principal Partitions Revisited. In W. Cook, L. Lov\'asz and J. Vygen (eds.), \emph{Research Trends in Combinatorial Optimization}, 127--162. Berlin: Springer. \href{https://doi.org/10.1007/978-3-540-76796-1_7}{doi:10.1007/978-3-540-76796-1\_7}.
+\bibitem{GomoryHu} Gomory, R. E., and T. C. Hu (1961). Multi-Terminal Network Flows. \emph{Journal of the Society for Industrial and Applied Mathematics} 9(4), 551--570. \href{https://doi.org/10.1137/0109047}{doi:10.1137/0109047}.
+\bibitem{GLT} Gossner, O., R. Laraki, and T. Tomala (2009). Informationally Optimal Correlation. \emph{Mathematical Programming} 116(1--2), 147--172. \href{https://doi.org/10.1007/s10107-007-0129-1}{doi:10.1007/s10107-007-0129-1}.
+\bibitem{HLR} Halac, M., E. Lipnowski, and D. Rappoport (2021). Rank Uncertainty in Organizations. \emph{American Economic Review} 111(3), 757--786. \href{https://doi.org/10.1257/aer.20200555}{doi:10.1257/aer.20200555}.
+\bibitem{LT} Le Treust, M., and T. Tomala (2019). Persuasion with Limited Communication Capacity. \emph{Journal of Economic Theory} 184, 104940. \href{https://doi.org/10.1016/j.jet.2019.104940}{doi:10.1016/j.jet.2019.104940}.
+\bibitem{LSZ} Li, F., Y. Song, and M. Zhao (2023). Global Manipulation by Local Obfuscation. \emph{Journal of Economic Theory} 207, 105575. \href{https://doi.org/10.1016/j.jet.2022.105575}{doi:10.1016/j.jet.2022.105575}.
+\bibitem{MPT} Mathevet, L., J. Perego, and I. Taneva (2020). On Information Design in Games. \emph{Journal of Political Economy} 128(4), 1370--1404. \href{https://doi.org/10.1086/705332}{doi:10.1086/705332}.
+\bibitem{Morris} Morris, S. (2000). Contagion. \emph{Review of Economic Studies} 67(1), 57--78. \href{https://doi.org/10.1111/1467-937X.00121}{doi:10.1111/1467-937X.00121}.
+\bibitem{MOT} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}.
+\bibitem{RTZ} Rospuskova, O., O. Tamuz, and J. Zhang (2026). Local Global Games and Network Common Learning. Working paper, \href{https://arxiv.org/abs/2607.28821}{arXiv:2607.28821}.
+\bibitem{Rubinstein} Rubinstein, A. (1989). The Electronic Mail Game: Strategic Behavior under Almost Common Knowledge. \emph{American Economic Review} 79(3), 385--391.
+\bibitem{Watanabe} Watanabe, S. (1960). Information Theoretical Analysis of Multivariate Correlation. \emph{IBM Journal of Research and Development} 4(1), 66--82. \href{https://doi.org/10.1147/rd.41.0066}{doi:10.1147/rd.41.0066}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,13 @@
+$ python3 -I check_submodular_example.py
+n=4; potential by coalition size: [0, 1, 2, 1, 0]
+all 6 minimum separating cuts have weight 1; spanning tree: ((0, 1), (0, 2), (0, 3))
+submodularity, symmetry, prefix telescoping and antithetic ranks: PASS
+nonpairwise context increments: (0, 2, 0)
+B support=2048; distinct rank residues and exact decoding: PASS
+maximum G marginal credit spent: 3/8; strict activation: PASS
+support bounds on exp(TC_B): [2097152, 2646840]
+All exact finite submodular-construction checks passed.
+
+real	0m0.521s
+user	0m0.030s
+sys	0m0.123s
